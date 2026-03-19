@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-Learning Dashboard</title>
+
+<style>
+
+body{
+font-family: Arial;
+margin:0;
+background:#f4f4f4;
+}
+
+header{
+background:#2c3e50;
+color:white;
+text-align:center;
+padding:15px;
+}
+
+.container{
+padding:20px;
+}
+
+select{
+padding:10px;
+margin-bottom:20px;
+}
+
+.grid{
+display:grid;
+grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:8px;
+box-shadow:0 2px 5px rgba(0,0,0,0.2);
+}
+
+footer{
+background:#2c3e50;
+color:white;
+text-align:center;
+padding:10px;
+margin-top:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>E-Learning Dashboard</h1>
+</header>
+
+<div class="container">
+
+<label>Select Role:</label>
+<select id="role">
+<option value="student">Student</option>
+<option value="instructor">Instructor</option>
+<option value="admin">Admin</option>
+</select>
+
+<div id="dashboard" class="grid"></div>
+
+</div>
+
+<footer>
+<p>Multi-Role System Demo</p>
+</footer>
+
+<script>
+
+// Simulated API (Promise)
+
+function fetchData(role){
+return new Promise((resolve)=>{
+
+setTimeout(()=>{
+
+if(role==="student"){
+resolve([
+"📚 My Courses",
+"📊 Progress Tracking",
+"📝 Take Quiz"
+]);
+}
+else if(role==="instructor"){
+resolve([
+"🎥 Upload Course",
+"🧑‍🎓 Manage Students",
+"📊 View Performance"
+]);
+}
+else{
+resolve([
+"⚙️ Manage Users",
+"📚 Approve Courses",
+"📊 Analytics Dashboard"
+]);
+}
+
+},500);
+
+});
+}
+
+const roleSelect=document.getElementById("role");
+const dashboard=document.getElementById("dashboard");
+
+function loadDashboard(role){
+
+dashboard.innerHTML="Loading...";
+
+fetchData(role)
+.then(data=>{
+
+dashboard.innerHTML="";
+
+data.forEach(item=>{
+
+const card=document.createElement("div");
+card.classList.add("card");
+card.innerHTML=`<h3>${item}</h3>`;
+
+dashboard.appendChild(card);
+
+});
+
+});
+
+}
+
+// Initial load
+loadDashboard("student");
+
+// On role change
+roleSelect.addEventListener("change",function(){
+loadDashboard(this.value);
+});
+
+</script>
+
+</body>
+</html>
